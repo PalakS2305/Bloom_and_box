@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F8F3E9;
+  --color-paper-warm: #F1E9D8;
+  --color-ink: #241E19;
+  --color-pine: #1F3B2C;
+  --color-pine-deep: #142A1F;
+  --color-ribbon: #C1443A;
+  --color-ribbon-deep: #9E332B;
+  --color-gold: #C79A46;
+  --color-gold-soft: #E4D2A0;
+  --color-card: #FFFDF8;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Work Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Gift-tag notch: a small punched hole on product cards */
+.tag-hole {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+  z-index: 2;
+}
+
+.tag-hole::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 999px;
+  background: var(--color-paper);
+}
+
+/* torn paper edge used under hero + section dividers */
+.torn-edge {
+  clip-path: polygon(
+    0% 8%, 4% 0%, 8% 6%, 13% 1%, 18% 7%, 23% 0%, 28% 5%, 33% 1%,
+    38% 6%, 43% 0%, 48% 5%, 53% 1%, 58% 6%, 63% 0%, 68% 5%, 73% 1%,
+    78% 6%, 83% 0%, 88% 5%, 93% 1%, 97% 6%, 100% 0%,
+    100% 100%, 0% 100%
+  );
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-ribbon);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
